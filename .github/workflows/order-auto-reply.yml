@@ -1,0 +1,38 @@
+name: Order auto reply
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions:
+  issues: write
+
+jobs:
+  reply:
+    if: contains(github.event.issue.labels.*.name, 'order')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment on new order
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              '订单已收到。',
+              '',
+              '处理流程：',
+              '1. 先评估需求是否能做；',
+              '2. 在本订单下回复报价和预计交付时间；',
+              '3. 确认报价后再付款；',
+              '4. 付款确认后开始处理；',
+              '5. 成品通过订单内说明的交付方式发送。',
+              '',
+              '请不要在公开订单里提交密码、验证码、银行卡、身份证完整照片、合同原件或其他敏感信息。需要进一步文件时，会先说明安全提交方式。'
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

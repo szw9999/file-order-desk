@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        请先提交需求描述和截图样例。订单内容会公开显示，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。
-        报价确认后再付款，确认付款后开始处理。
+        请先提交需求描述和不敏感截图样例。订单内容会公开显示，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。
+        报价会在本订单下回复。报价确认后再付款，确认付款后开始处理。
   - type: dropdown
     id: order_type
     attributes:
@@ -35,8 +35,8 @@ body:
     id: sample_files
     attributes:
       label: 截图样例或文件链接
-      description: 可拖拽上传不敏感截图，或填写网盘链接。不要上传敏感原件。
-      placeholder: 粘贴截图、样例文件链接或说明文件数量。
+      description: 可拖拽上传不敏感截图，或填写网盘链接。不要上传敏感原件，原件等报价确认后再用安全方式提交。
+      placeholder: 粘贴截图、样例文件链接或说明文件数量。不要公开提交敏感原件。
     validations:
       required: false
   - type: dropdown
