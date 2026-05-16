@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>电脑文件处理订单页</title>
+  <meta name="description" content="PDF、Word、Excel、图片、简历、文案、PPT 等电脑杂活代处理。只通过订单表提交需求，不加私聊。" />
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #607080;
+      --line: #d8e0e7;
+      --paper: #fbfaf6;
+      --white: #ffffff;
+      --green: #1f8a5f;
+      --blue: #315f9b;
+      --yellow: #f4c95d;
+      --coral: #e76f51;
+      --shadow: 0 18px 50px rgba(32, 45, 58, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(244, 201, 93, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 8%, rgba(49, 95, 155, 0.13), transparent 25%),
+        linear-gradient(135deg, #fffdf8 0%, #f3f7f5 58%, #eef4f8 100%);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 900;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.76);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 800;
+      box-shadow: 5px 5px 0 rgba(31, 41, 51, 0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 rgba(31, 41, 51, 0.18);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.98fr);
+      align-items: center;
+      gap: 34px;
+      min-height: calc(100vh - 112px);
+      padding: 28px 0 42px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 16px 0 0 var(--yellow), 32px 0 0 var(--coral);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
+      font-size: clamp(42px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 22px 0 0;
+      color: #3b4a58;
+      font-size: clamp(17px, 2vw, 22px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button.secondary {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 34px;
+      max-width: 700px;
+    }
+
+    .proof {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .proof strong {
+      display: block;
+      color: var(--ink);
+      font-size: 19px;
+    }
+
+    .proof span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .desk {
+      position: absolute;
+      inset: 24px 0 0;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(31, 41, 51, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(180deg, rgba(31, 41, 51, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+        #fffefa;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .desk::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 0 58%, rgba(49, 95, 155, 0.08) 58% 100%);
+    }
+
+    .paper {
+      position: absolute;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: var(--white);
+      box-shadow: 8px 8px 0 rgba(31, 41, 51, 0.16);
+    }
+
+    .paper.invoice {
+      width: 62%;
+      min-height: 260px;
+      top: 58px;
+      left: 28px;
+      padding: 20px;
+      transform: rotate(-3deg);
+    }
+
+    .paper.sheet {
+      width: 54%;
+      min-height: 230px;
+      right: 24px;
+      top: 170px;
+      padding: 16px;
+      transform: rotate(4deg);
+    }
+
+    .paper.note {
+      width: 42%;
+      min-height: 150px;
+      left: 60px;
+      bottom: 34px;
+      padding: 16px;
+      background: #fff2bd;
+      transform: rotate(2deg);
+    }
+
+    .paper h2,
+    .paper h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .line {
+      height: 10px;
+      margin: 8px 0;
+      border-radius: 999px;
+      background: #dfe8ef;
+    }
+
+    .line.short {
+      width: 58%;
+    }
+
+    .line.green {
+      background: rgba(31, 138, 95, 0.34);
+    }
+
+    .line.blue {
+      background: rgba(49, 95, 155, 0.28);
+    }
+
+    .grid-mini {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .cell {
+      height: 22px;
+      border: 1px solid #c4d0da;
+      background: #f7fafc;
+    }
+
+    .stamp {
+      position: absolute;
+      right: 28px;
+      bottom: 40px;
+      border: 2px solid var(--coral);
+      color: var(--coral);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 900;
+      transform: rotate(-8deg);
+    }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 18px;
+      min-height: 180px;
+    }
+
+    .service:nth-child(2) {
+      border-top-color: var(--green);
+    }
+
+    .service:nth-child(3) {
+      border-top-color: var(--coral);
+    }
+
+    .service:nth-child(4) {
+      border-top-color: var(--yellow);
+    }
+
+    .service h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .service p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .price-board {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .price-table,
+    .steps {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 8px 8px 0 rgba(31, 41, 51, 0.12);
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-row:last-child {
+      border-bottom: 0;
+    }
+
+    .price-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price {
+      color: var(--green);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .steps {
+      padding: 22px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .step:last-child {
+      border-bottom: 0;
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      font-weight: 900;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #173c3a;
+      color: var(--white);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact h2 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+    }
+
+    .contact p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .contact-card {
+      min-width: 280px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 16px;
+    }
+
+    .contact-card span {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+      word-break: break-word;
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      header,
+      .header-actions,
+      .section-title,
+      .contact {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero,
+      .price-board,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .visual {
+        min-height: 430px;
+      }
+
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .proof-strip,
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .visual {
+        min-height: 360px;
+      }
+
+      .paper.invoice {
+        width: 78%;
+        left: 14px;
+      }
+
+      .paper.sheet {
+        width: 70%;
+        right: 12px;
+        top: 150px;
+      }
+
+      .paper.note {
+        width: 62%;
+        left: 18px;
+      }
+
+      .contact {
+        padding: 22px;
+      }
+
+      .contact-card {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">文</span>
+        <span>文件整理小铺</span>
+      </a>
+      <div class="header-actions">
+        <span class="pill">当天可交付</span>
+        <a class="button secondary" href="#order">提交订单</a>
+      </div>
+    </header>
+
+    <main id="top" class="hero">
+      <div>
+        <div class="kicker">只通过订单表提交需求</div>
+        <h1>把乱文件、表格和文案整理到能直接用。</h1>
+        <p class="lead">
+          PDF 转 Word/Excel、表格清洗、批量改名、图片整理、简历优化、文案润色、PPT 排版。无需加微信或私聊，先填订单表，确认报价后再付款。
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#order">填写订单表</a>
+          <a class="button secondary" href="#price">查看价格</a>
+        </div>
+        <div class="proof-strip" aria-label="服务承诺">
+          <div class="proof">
+            <strong>先看需求</strong>
+            <span>表单提交后报价</span>
+          </div>
+          <div class="proof">
+            <strong>不加私聊</strong>
+            <span>订单内沟通</span>
+          </div>
+          <div class="proof">
+            <strong>格式清楚</strong>
+            <span>交付可复查</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="desk">
+          <div class="paper invoice">
+            <h2>PDF / Word 整理</h2>
+            <div class="line green"></div>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line blue"></div>
+            <div class="line"></div>
+          </div>
+          <div class="paper sheet">
+            <h3>Excel 清洗</h3>
+            <div class="grid-mini">
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+              <span class="cell"></span>
+            </div>
+          </div>
+          <div class="paper note">
+            <h3>交付清单</h3>
+            <div class="line green"></div>
+            <div class="line short"></div>
+          </div>
+          <div class="stamp">已整理</div>
+        </div>
+      </div>
+    </main>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>能接什么活</h2>
+        <p>只接边界清楚、能交付文件的工作。提交截图或文件后，再判断工作量和报价。</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <h3>文件处理</h3>
+          <p>PDF 转换、拆分合并、Word 排版、批量重命名、资料归类。</p>
+        </article>
+        <article class="service">
+          <h3>表格整理</h3>
+          <p>去重、分列、格式统一、名单整理、订单表清洗、简单统计。</p>
+        </article>
+        <article class="service">
+          <h3>文案优化</h3>
+          <p>简历润色、商品描述、小红书/朋友圈文案、通知公告改写。</p>
+        </article>
+        <article class="service">
+          <h3>展示页面</h3>
+          <p>个人主页、店铺介绍页、活动报名页、服务报价页。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="section-title">
+        <h2>参考价格</h2>
+        <p>最终价格按文件数量、复杂度和交付时间确认。简单需求可以直接报固定价。</p>
+      </div>
+      <div class="price-board">
+        <div class="price-table">
+          <div class="price-row">
+            <div><strong>小文件处理</strong><br><span>少量 PDF、Word、图片、改名</span></div>
+            <div class="price">9.9 - 29 元</div>
+          </div>
+          <div class="price-row">
+            <div><strong>表格整理</strong><br><span>清洗、拆分、合并、格式统一</span></div>
+            <div class="price">29 - 99 元</div>
+          </div>
+          <div class="price-row">
+            <div><strong>简历/文案润色</strong><br><span>改表达、调结构、增强可读性</span></div>
+            <div class="price">39 - 129 元</div>
+          </div>
+          <div class="price-row">
+            <div><strong>简单网页</strong><br><span>单页展示、服务页、个人介绍</span></div>
+            <div class="price">99 - 299 元</div>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div><strong>提交订单</strong><span>在表单里填写需求、预算、交付时间和文件。</span></div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div><strong>确认价格</strong><span>我看工作量后给价格和交付时间。</span></div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div><strong>开始处理</strong><span>按确认后的要求整理，不清楚的地方会先问。</span></div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div><strong>交付复查</strong><span>交付文件后可做一次小范围调整。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="contact">
+        <div>
+          <h2>不私聊，直接提交订单需求。</h2>
+          <p>填写需求、预算、交付时间和截图样例。订单内容会在 GitHub 上公开，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。</p>
+        </div>
+        <div class="contact-card">
+          <span>订单入口</span>
+          <strong><a href="https://github.com/szw9999/file-order-desk/issues/new?template=order.yml" target="_blank" rel="noopener">填写需求表</a></strong>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>
+    文件整理小铺 · 只接订单表需求 · 不处理违法、侵权、账号交易或支付敏感信息
+  </footer>
+</body>
+</html>

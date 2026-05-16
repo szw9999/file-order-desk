@@ -1,0 +1,81 @@
+name: 文件处理订单
+description: 提交 PDF、Word、Excel、图片整理、文案润色、PPT 排版或简单网页需求
+title: "[订单] "
+labels:
+  - order
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先提交需求描述和截图样例。订单内容会公开显示，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。
+        报价确认后再付款，确认付款后开始处理。
+  - type: dropdown
+    id: order_type
+    attributes:
+      label: 订单类型
+      options:
+        - PDF/Word 处理
+        - Excel 表格整理
+        - 图片/文件批量整理
+        - 简历/文案润色
+        - PPT 排版
+        - 简单网页
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 具体需求
+      description: 说明原文件是什么、希望整理成什么效果、有没有格式要求。
+      placeholder: 例如：把 3 个 PDF 里的名单整理成一个 Excel，字段包括姓名、手机号、地址，去掉重复行。
+    validations:
+      required: true
+  - type: textarea
+    id: sample_files
+    attributes:
+      label: 截图样例或文件链接
+      description: 可拖拽上传不敏感截图，或填写网盘链接。不要上传敏感原件。
+      placeholder: 粘贴截图、样例文件链接或说明文件数量。
+    validations:
+      required: false
+  - type: dropdown
+    id: budget
+    attributes:
+      label: 预算范围
+      options:
+        - 9.9-29 元
+        - 30-49 元
+        - 50-99 元
+        - 100-199 元
+        - 200 元以上
+        - 先报价
+    validations:
+      required: true
+  - type: dropdown
+    id: deadline
+    attributes:
+      label: 需要交付时间
+      options:
+        - 今天
+        - 明天
+        - 3 天内
+        - 不急
+        - 先报价
+    validations:
+      required: true
+  - type: input
+    id: delivery_email
+    attributes:
+      label: 交付邮箱
+      description: 用于接收报价和成品文件。
+      placeholder: name@example.com
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认没有提交密码、验证码、银行卡、身份证完整照片或其他敏感信息。
+          required: true

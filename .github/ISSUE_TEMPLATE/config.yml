@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 下单前说明
+    url: https://github.com/szw9999/file-order-desk
+    about: 订单内容会公开显示，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。
