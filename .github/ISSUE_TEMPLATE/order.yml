@@ -1,5 +1,5 @@
-name: 文件处理订单
-description: 提交 PDF、Word、Excel、图片整理、文案润色、PPT 排版或简单网页需求
+name: 办公小单订单
+description: 提交 PDF/Word 整理、Excel 清洗、批量文件处理、文案润色、简单网页或小工具需求
 title: "[订单] "
 labels:
   - order
@@ -8,18 +8,20 @@ body:
     attributes:
       value: |
         请先提交需求描述和不敏感截图样例。订单内容会公开显示，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。
-        报价会在本订单下回复。报价确认后再付款，确认付款后开始处理。
+        会先判断能不能做、多久交付、多少钱。报价确认后再付款，确认付款后开始处理。
   - type: dropdown
     id: order_type
     attributes:
       label: 订单类型
       options:
-        - PDF/Word 处理
-        - Excel 表格整理
+        - PDF/Word 救急整理
+        - Excel 表格清洗
         - 图片/文件批量整理
         - 简历/文案润色
-        - PPT 排版
-        - 简单网页
+        - PPT 简单排版
+        - 简单网页/服务页
+        - 批量改名/文件归类小工具
+        - 数据转换/自动化脚本
         - 其他
     validations:
       required: true
@@ -27,8 +29,8 @@ body:
     id: requirements
     attributes:
       label: 具体需求
-      description: 说明原文件是什么、希望整理成什么效果、有没有格式要求。
-      placeholder: 例如：把 3 个 PDF 里的名单整理成一个 Excel，字段包括姓名、手机号、地址，去掉重复行。
+      description: 说明原文件是什么、希望整理成什么结果、有没有格式要求。
+      placeholder: 例如：把 3 个 PDF 里的名单整理成一个 Excel，字段包括姓名、手机号、地址，去掉重复行；最后交付 xlsx。
     validations:
       required: true
   - type: textarea
@@ -39,6 +41,20 @@ body:
       placeholder: 粘贴截图、样例文件链接或说明文件数量。不要公开提交敏感原件。
     validations:
       required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: 从哪里看到的
+      options:
+        - 闲鱼
+        - 小红书
+        - 微信群/朋友圈
+        - 知乎/贴吧/论坛
+        - GitHub
+        - 朋友推荐
+        - 其他
+    validations:
+      required: true
   - type: dropdown
     id: budget
     attributes:

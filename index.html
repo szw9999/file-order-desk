@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>电脑文件处理订单页</title>
-  <meta name="description" content="PDF、Word、Excel、图片、简历、文案、PPT 等电脑杂活代处理。只通过订单表提交需求，不加私聊。" />
+  <title>资料整理和小工具代做订单页</title>
+  <meta name="description" content="Excel 表格清洗、PDF/Word 整理、批量文件处理、简单网页和办公小工具代做。先提交需求，报价确认后再处理。" />
   <style>
     :root {
       --ink: #1f2933;
@@ -364,6 +364,67 @@
       font-size: 15px;
     }
 
+    .service .service-price {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .mini-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mini-list li {
+      margin-top: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .mini-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 1px solid var(--ink);
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .route-item {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 18px;
+      box-shadow: 6px 6px 0 rgba(31, 41, 51, 0.1);
+    }
+
+    .route-item strong {
+      display: block;
+      font-size: 19px;
+    }
+
+    .route-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .price-board {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
@@ -503,7 +564,8 @@
 
       .hero,
       .price-board,
-      .contact {
+      .contact,
+      .route {
         grid-template-columns: 1fr;
       }
 
@@ -568,21 +630,21 @@
   <div class="shell">
     <header>
       <a class="brand" href="#top" aria-label="返回顶部">
-        <span class="brand-mark">文</span>
-        <span>文件整理小铺</span>
+        <span class="brand-mark">办</span>
+        <span>办公小单处理台</span>
       </a>
       <div class="header-actions">
-        <span class="pill">当天可交付</span>
+        <span class="pill">先报价后处理</span>
         <a class="button secondary" href="#order">提交订单</a>
       </div>
     </header>
 
     <main id="top" class="hero">
       <div>
-        <div class="kicker">只通过订单表提交需求</div>
-        <h1>把乱文件、表格和文案整理到能直接用。</h1>
+        <div class="kicker">Excel、PDF、网页小活都可以先看需求</div>
+        <h1>把资料、表格和小需求处理成能直接交付的成品。</h1>
         <p class="lead">
-          PDF 转 Word/Excel、表格清洗、批量改名、图片整理、简历优化、文案润色、PPT 排版。无需加微信或私聊，先填订单表，确认报价后再付款。
+          适合不会折腾电脑文件、表格、网页和办公小工具的人。先提交需求和样例，我评估能不能做、多少钱、多久交付，确认后再开始处理。
         </p>
         <div class="hero-actions">
           <a class="button" href="#order">填写订单表</a>
@@ -591,15 +653,15 @@
         <div class="proof-strip" aria-label="服务承诺">
           <div class="proof">
             <strong>先看需求</strong>
-            <span>表单提交后报价</span>
+            <span>不清楚先不收费</span>
           </div>
           <div class="proof">
-            <strong>不加私聊</strong>
-            <span>订单内沟通</span>
+            <strong>固定报价</strong>
+            <span>确认后再开做</span>
           </div>
           <div class="proof">
-            <strong>格式清楚</strong>
-            <span>交付可复查</span>
+            <strong>留痕交付</strong>
+            <span>成品可复查</span>
           </div>
         </div>
       </div>
@@ -607,7 +669,7 @@
       <div class="visual" aria-hidden="true">
         <div class="desk">
           <div class="paper invoice">
-            <h2>PDF / Word 整理</h2>
+            <h2>资料整理订单</h2>
             <div class="line green"></div>
             <div class="line"></div>
             <div class="line short"></div>
@@ -643,33 +705,78 @@
 
     <section id="services">
       <div class="section-title">
-        <h2>能接什么活</h2>
-        <p>只接边界清楚、能交付文件的工作。提交截图或文件后，再判断工作量和报价。</p>
+        <h2>先主推这 4 类小单</h2>
+        <p>服务越具体，越容易成交。下面这些都适合远程交付，也方便在闲鱼、小红书、社群里发布。</p>
       </div>
       <div class="services">
         <article class="service">
-          <h3>文件处理</h3>
-          <p>PDF 转换、拆分合并、Word 排版、批量重命名、资料归类。</p>
+          <span class="service-price">9.9 元起</span>
+          <h3>PDF / Word 救急</h3>
+          <p>把散乱资料整理成能提交、能打印、能复制的版本。</p>
+          <ul class="mini-list">
+            <li>PDF 转 Word / Excel</li>
+            <li>合同、通知、作业格式整理</li>
+            <li>合并、拆分、页码、目录</li>
+          </ul>
         </article>
         <article class="service">
-          <h3>表格整理</h3>
-          <p>去重、分列、格式统一、名单整理、订单表清洗、简单统计。</p>
+          <span class="service-price">29 元起</span>
+          <h3>Excel 表格清洗</h3>
+          <p>把名单、订单、流水、报名表整理成清楚可筛选的数据。</p>
+          <ul class="mini-list">
+            <li>去重、分列、合并、补格式</li>
+            <li>简单统计和透视表</li>
+            <li>批量改表头、统一单位</li>
+          </ul>
         </article>
         <article class="service">
-          <h3>文案优化</h3>
-          <p>简历润色、商品描述、小红书/朋友圈文案、通知公告改写。</p>
+          <span class="service-price">39 元起</span>
+          <h3>文案和简历润色</h3>
+          <p>把原始文字改得更顺、更清楚，更像能直接发出去。</p>
+          <ul class="mini-list">
+            <li>简历改表达和结构</li>
+            <li>商品介绍、公告、朋友圈文案</li>
+            <li>中英文字稿基础润色</li>
+          </ul>
         </article>
         <article class="service">
-          <h3>展示页面</h3>
-          <p>个人主页、店铺介绍页、活动报名页、服务报价页。</p>
+          <span class="service-price">99 元起</span>
+          <h3>简单网页 / 小工具</h3>
+          <p>做一个能打开、能展示、能收集需求的轻量页面或脚本。</p>
+          <ul class="mini-list">
+            <li>个人主页、服务报价页</li>
+            <li>批量改名、文件归类脚本</li>
+            <li>简单数据转换工具</li>
+          </ul>
         </article>
+      </div>
+    </section>
+
+    <section id="route">
+      <div class="section-title">
+        <h2>下单怎么走</h2>
+        <p>不先收钱，也不要求客户公开敏感文件。先用样例判断范围，再给固定价。</p>
+      </div>
+      <div class="route">
+        <div class="route-item">
+          <strong>1. 发需求</strong>
+          <span>填写订单表，说明原文件是什么、想变成什么结果。可以先放不敏感截图。</span>
+        </div>
+        <div class="route-item">
+          <strong>2. 我报价</strong>
+          <span>确认工作量、交付格式和时间，给出固定价格。复杂需求会先拆成小单。</span>
+        </div>
+        <div class="route-item">
+          <strong>3. 交成品</strong>
+          <span>确认后开始处理，交付文件或链接。小范围格式问题可免费调整一版。</span>
+        </div>
       </div>
     </section>
 
     <section id="price">
       <div class="section-title">
         <h2>参考价格</h2>
-        <p>最终价格按文件数量、复杂度和交付时间确认。简单需求可以直接报固定价。</p>
+        <p>最终价格按文件数量、复杂度和交付时间确认。先用小单建立信任，复杂需求拆分报价。</p>
       </div>
       <div class="price-board">
         <div class="price-table">
@@ -714,8 +821,8 @@
     <section id="order">
       <div class="contact">
         <div>
-          <h2>不私聊，直接提交订单需求。</h2>
-          <p>填写需求、预算、交付时间和截图样例。订单内容会在 GitHub 上公开，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。</p>
+          <h2>先提交需求，再确认报价。</h2>
+          <p>填写服务类型、预算、交付时间和截图样例。订单内容会在 GitHub 上公开，请不要提交密码、验证码、银行卡、身份证完整照片或敏感原件。</p>
         </div>
         <div class="contact-card">
           <span>订单入口</span>
@@ -725,7 +832,7 @@
     </section>
   </div>
   <footer>
-    文件整理小铺 · 只接订单表需求 · 不处理违法、侵权、账号交易或支付敏感信息
+    办公小单处理台 · 先报价后处理 · 不处理违法、侵权、账号交易或支付敏感信息
   </footer>
 </body>
 </html>
